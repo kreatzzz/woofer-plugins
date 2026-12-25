@@ -3,79 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woofer — a fast, native Spotify client</title>
-<meta name="description" content="Woofer is a fast, native Spotify client for macOS, Windows, and Linux, extendable with sandboxed plugins.">
+<title>Woofer · Spotify on your desktop</title>
+<meta name="description" content="Woofer is a native Spotify player for macOS, Windows and Linux, with synced lyrics, Spotify Connect and sandboxed plugins.">
+<meta name="theme-color" content="#54e596">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <nav class="nav">
-    <a class="nav-logo" href="index.html">Woofer</a>
-    <div class="nav-links">
-      <a href="index.html" aria-current="page">Download</a>
-      <a href="plugins.html">Plugins</a>
-      <a href="guide.html">Guide</a>
-    </div>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav on-poster" aria-label="Main">
+  <a class="brand" href="index.html" aria-current="page"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 41 11 23M17.5 50 24 14M27.5 58 36.5 6M40 47 45.5 17M53 42 56 22"/></svg>Woofer</a>
+  <div class="pill">
+    <a href="#download">Download</a>
+    <a href="catalog.html">Plugins</a>
+    <a href="guide.html">Guide</a>
+  </div>
+</nav>
 
-  <section class="hero">
-    <h1>Spotify, native and fast.</h1>
-    <p class="pitch">Woofer starts in well under a second, stays small
-    while it runs, and there is no browser engine anywhere in the process.
-    macOS, Windows, and Linux.</p>
-    <!-- Per-OS asset URLs embed the version
-         (…/releases/latest/download/woofer-vX-macos-universal.dmg and
-         siblings), so they can only be written once a release exists.
-         Every button below points at the releases page; with the first
-         tagged release, swap the OS links for exact asset URLs. -->
-    <div class="cta-row">
-      <a class="button cta" href="https://github.com/kreatzzz/woofer/releases/latest">Download Woofer</a>
+<main id="main">
+  <section class="poster">
+    <canvas class="waves" aria-hidden="true"></canvas>
+    <div class="poster-copy">
+      <h1>Spotify on your desktop.</h1>
+      <p>A native player for macOS, Windows and Linux. Browse your library, follow the lyrics and send the next song to a speaker.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/kreatzzz/woofer/releases/latest">Download Woofer</a>
+        <a class="button quiet" href="https://github.com/kreatzzz/woofer">View source</a>
+      </div>
+      <small>Free and open source. Playback needs Spotify Premium.</small>
     </div>
-    <p class="os-links">
-      <a href="https://github.com/kreatzzz/woofer/releases/latest">macOS</a> ·
-      <a href="https://github.com/kreatzzz/woofer/releases/latest">Windows</a> ·
-      <a href="https://github.com/kreatzzz/woofer/releases/latest">Linux</a>
-    </p>
-    <p class="fineprint">Free, MIT licensed. Playing music needs Spotify
-    Premium; browsing works on any account.</p>
+    <figure class="window">
+      <picture>
+        <source media="(max-width: 600px)" srcset="assets/shots/home-narrow-780.webp" width="780" height="1520">
+        <img src="assets/shots/home-1232.webp" srcset="assets/shots/home-1232.webp 1232w, assets/shots/home-2464.webp 2464w" sizes="(max-width: 1320px) 92vw, 1240px" width="1232" height="795" fetchpriority="high" alt="Woofer’s Home page. Recently played records sit on panels in their own colours, above a floating player.">
+      </picture>
+      <figcaption>Home, with a sample library. All pictures here show the development build.</figcaption>
+    </figure>
   </section>
 
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="feature">
-      <h3>Play here. Take it there.</h3>
-      <p>A real Spotify Connect device on your desktop, with controls for
-      speakers, phones, TVs, and more.</p>
+  <section class="room blue">
+    <div class="intro">
+      <h2>Every record brings its own colour.</h2>
+      <p>Open an album, artist or podcast and the page takes its colour from the artwork. The player keeps the colour of the song that’s on. You can turn this off in Settings.</p>
     </div>
-    <div class="feature">
-      <h3>Keep the words close.</h3>
-      <p>Synced lyrics with optional translation and romanization, plus a
-      quiet, honest fallback when words are unavailable.</p>
-    </div>
-    <div class="feature">
-      <h3>Light on the room.</h3>
-      <p>A small desktop app that starts quickly, stays keyboard-friendly,
-      and keeps the music going from the tray.</p>
-    </div>
-  </div>
+    <figure class="window">
+      <picture>
+        <source media="(max-width: 600px)" srcset="assets/shots/artist-narrow-780.webp" width="780" height="1520">
+        <img src="assets/shots/artist-1232.webp" srcset="assets/shots/artist-1232.webp 1232w, assets/shots/artist-2464.webp 2464w" sizes="(max-width: 1320px) 92vw, 1240px" width="1232" height="795" loading="lazy" alt="An artist page in deep blue. A mountain photograph fades into the page beside the artist’s popular songs.">
+      </picture>
+    </figure>
+  </section>
 
-  <h2>Woofer is extendable</h2>
-  <p class="section-lead">Plugins are sandboxed WebAssembly modules: they
-  compute, Woofer fetches for them and holds each one to the domains it
-  declares, and nothing is listed without a reviewed merge. The app needs
-  none of them — its built-in sources carry every kind — and
-  <strong>Open in Woofer</strong> hands the install to the running app.</p>
-  <div id="featured"><p class="desc">Loading the catalog…</p></div>
-  <p><a class="quiet-link" href="plugins.html">browse all →</a></p>
+  <section class="room brown">
+    <div class="verse">
+      <div>
+        <h2>Sing along in another language.</h2>
+        <p>Lyrics follow the song line by line. Show a translation under each line, or read the words in Latin letters. Click a line to jump to it.</p>
+        <p class="aside">Try it with these sample lyrics.</p>
+      </div>
+      <div class="lyrics" data-translate>
+        <div class="chips" role="group" aria-label="Sample lyrics">
+          <button type="button" data-toggle="translate" aria-pressed="true">Translate</button>
+          <button type="button" data-toggle="romanize" aria-pressed="false">Romanize</button>
+        </div>
+        <ol>
+          <li><button type="button"><span class="words"><span class="original" lang="ja">夜の道はまだ長い</span><span class="latin" lang="ja-Latn">Yoru no michi wa mada nagai</span></span><span class="translation">The night road is still long</span></button></li>
+          <li><button type="button" aria-current="true"><span class="words"><span class="original" lang="ja">窓の外に雨が降る</span><span class="latin" lang="ja-Latn">Mado no soto ni ame ga furu</span></span><span class="translation">Rain falls outside the window</span></button></li>
+          <li><button type="button"><span class="words"><span class="original" lang="ja">ラジオが歌っている</span><span class="latin" lang="ja-Latn">Rajio ga utatte iru</span></span><span class="translation">The radio is singing</span></button></li>
+          <li><button type="button"><span class="words"><span class="original" lang="ja">朝まで走ろう</span><span class="latin" lang="ja-Latn">Asa made hashirō</span></span><span class="translation">Let’s drive until morning</span></button></li>
+        </ol>
+      </div>
+    </div>
+    <figure class="window">
+      <picture>
+        <source media="(max-width: 600px)" srcset="assets/shots/player-narrow-780.webp" width="780" height="1600">
+        <img src="assets/shots/player-1232.webp" srcset="assets/shots/player-1232.webp 1232w, assets/shots/player-2464.webp 2464w" sizes="(max-width: 1320px) 92vw, 1240px" width="1232" height="795" loading="lazy" alt="The full player. Cover art fades into brown on the left, with the controls beneath it and large translated lyrics on the right.">
+      </picture>
+    </figure>
+  </section>
 
-  <footer>
-    Woofer: <a href="https://github.com/kreatzzz/woofer">github.com/kreatzzz/woofer</a>
-    · Catalog: <a href="https://github.com/kreatzzz/woofer-plugins">github.com/kreatzzz/woofer-plugins</a>
-    · <a href="guide.html">Guide</a><br>
-    Not affiliated with Spotify. Spotify is a trademark of Spotify AB.
-    MIT licensed.
-  </footer>
-</div>
+  <section class="room night">
+    <div class="beside">
+      <div>
+        <h2>Play it in the kitchen.</h2>
+        <p>Woofer is a Spotify Connect device, so your phone can play to this computer. It can also move the music to a speaker, a phone or another computer and keep controlling it from here.</p>
+        <p>Librespot and spotifyd receivers on your network show up in the same list, ready to connect.</p>
+      </div>
+      <img class="melt" src="assets/shots/devices-1240.webp" width="1240" height="1040" loading="lazy" alt="The device picker open above the player, listing a kitchen speaker, this computer, a phone and a receiver on the network.">
+    </div>
+
+    <div class="beside flip">
+      <div>
+        <h2>Shrink it down to a skin.</h2>
+        <p>Press <kbd>Ctrl</kbd> <kbd>M</kbd>, or <kbd>Cmd</kbd> <kbd>M</kbd> on a Mac, for a tiny player that wears classic Winamp skins. Drop a <code>.wsz</code> file on the window to add one.</p>
+        <p>The ten-band equalizer comes along, and works from Settings too. It shapes music played on this computer.</p>
+      </div>
+      <img class="pixels" src="assets/shots/equalizer-1100.webp" width="1100" height="460" loading="lazy" alt="The mini player’s equalizer, drawn in chunky pixels with green sliders.">
+    </div>
+
+    <dl class="notes">
+      <div><dt>Keep your hands on the keys</dt><dd><kbd>Space</kbd> plays and pauses, <kbd>/</kbd> searches, and <kbd>?</kbd> lists every other shortcut.</dd></div>
+      <div><dt>Close the window</dt><dd>The music carries on from the tray, or from the Dock on a Mac. You can choose close-to-quit instead.</dd></div>
+      <div><dt>Come back to an episode</dt><dd>Podcasts and saved episodes resume where you left off.</dd></div>
+      <div><dt>Script it</dt><dd>Run <code>woofer next</code> from a terminal or launcher on macOS and Windows. Linux players can use MPRIS.</dd></div>
+    </dl>
+  </section>
+
+  <section class="room night plugins-room">
+    <div class="intro">
+      <h2>Add another source.</h2>
+      <p>Lyrics, translation and romanization work without plugins. Add one when you want a different provider. Each runs in a sandbox and can only reach the sites it declares.</p>
+    </div>
+    <div id="featured" class="sleeves"><p>Loading the catalog…</p></div>
+    <p><a class="button quiet" href="catalog.html">See all plugins</a></p>
+  </section>
+
+  <section class="poster closing">
+    <canvas class="waves" aria-hidden="true"></canvas>
+    <h2 id="download">Get Woofer.</h2>
+    <div class="platforms">
+      <div><h3>macOS</h3><p>One download for Apple Silicon and Intel, or use Homebrew:</p><code>brew install --cask kreatzzz/tap/woofer</code></div>
+      <div><h3>Windows</h3><p>An installer or a portable zip, for x86-64 and ARM64.</p></div>
+      <div><h3>Linux</h3><p>An AppImage or a tarball, for x86-64 and ARM64.</p></div>
+    </div>
+    <a class="button" href="https://github.com/kreatzzz/woofer/releases/latest">Download from GitHub</a>
+    <p class="first-open">The macOS and Windows builds aren’t signed yet, so your system will warn you the first time. <a href="guide.html#getting-started">See how to open Woofer</a>.</p>
+  </section>
+</main>
+
+<footer class="on-green">
+  <p><a href="https://github.com/kreatzzz/woofer">Woofer on GitHub</a> <a href="https://github.com/kreatzzz/woofer-plugins">Plugin catalog on GitHub</a> <a href="guide.html">Guide</a></p>
+  <p>MIT licensed. Not affiliated with Spotify. Spotify is a trademark of Spotify AB.</p>
+</footer>
 <script src="main.js"></script>
 </body>
 </html>

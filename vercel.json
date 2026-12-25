@@ -1,3 +1,14 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/download", "destination": "/#download", "permanent": false },
+    { "source": "/plugins", "destination": "https://kreatzzz.github.io/woofer/plugins", "permanent": false },
+    {
+      "source": "/:page(what-is-woofer|getting-started|using-woofer|make-it-even-faster|how-it-connects|settings-and-files)",
+      "destination": "https://kreatzzz.github.io/woofer/:page",
+      "permanent": false
+    },
+    { "source": "/dev/:page", "destination": "https://kreatzzz.github.io/woofer/dev/:page", "permanent": false }
+  ]
 }

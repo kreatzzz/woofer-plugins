@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugin catalog · Woofer</title>
+  <meta name="description" content="Find reviewed lyrics, translation, and romanization providers for Woofer. Check network access and source code before installing.">
+<meta name="theme-color" content="#151210">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 41 11 23M17.5 50 24 14M27.5 58 36.5 6M40 47 45.5 17M53 42 56 22"/></svg>Woofer</a>
+  <div class="pill">
+    <a href="index.html">Download</a>
+    <a href="catalog.html" aria-current="page">Plugins</a>
+    <a href="guide.html">Guide</a>
+  </div>
+</nav>
+  <main class="page" id="main">
+    <canvas class="strip" data-print="Plugin catalog"></canvas>
+    <header>
+      <h1>Plugin catalog</h1>
+      <p>Choose who supplies your lyrics and translations. Woofer runs each plugin in a sandbox and shows you which sites it can contact before you install it.</p>
+      <div class="links"><a href="#install">How to install</a> <a href="https://www.usewoofer.com/plugins#build-a-provider">Build a provider</a></div>
+    </header>
+    <div id="filters" class="chips" role="group" aria-label="Filter by feature"></div>
+    <div id="plugins" class="sleeves" aria-live="polite"><p>Loading plugins…</p></div>
+    <h2 id="install">Installing a plugin</h2>
+    <ol class="steps">
+      <li>Start Woofer, then select <strong>Open in Woofer</strong>. If the link doesn’t open, download the <code>.wasm</code> file and drop it on Woofer’s Plugins page.</li>
+      <li>Check the publisher and network access in the app before confirming. For catalog links, Woofer also checks the download against the published SHA-256 digest.</li>
+      <li>Open <strong>Plugins</strong> to change the order or turn a provider off. Woofer tries the next one when a provider can’t answer.</li>
+    </ol>
+  </main>
+  <footer>
+    <p><a href="https://github.com/kreatzzz/woofer-plugins/blob/main/CONTRIBUTING.md">Submit a plugin for review</a></p>
+    <p>API v1. <span id="updated"></span> Woofer is independent of Spotify.</p>
+  </footer>
+<script src="main.js"></script>
+</body>
+</html>

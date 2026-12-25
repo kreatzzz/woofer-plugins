@@ -12,7 +12,7 @@
       "capabilities": ["provider:translate"],
       "domains": ["clients5.google.com"],
       "homepage": "https://github.com/kreatzzz/woofer/tree/main/plugins/translate",
-      "wasm": "https://usewoofer.com/plugins/translate/plugin.wasm",
+      "wasm": "https://www.usewoofer.com/plugins/translate/plugin.wasm",
       "size": 207153,
       "sha256": "3ca85c0a23debd0bf48bd04a88edaa0a623e1be5db34cf6320c786caa048273e"
     },
@@ -26,7 +26,7 @@
       "capabilities": ["provider:romanize"],
       "domains": ["clients5.google.com"],
       "homepage": "https://github.com/kreatzzz/woofer/tree/main/plugins/romanize",
-      "wasm": "https://usewoofer.com/plugins/romanize/plugin.wasm",
+      "wasm": "https://www.usewoofer.com/plugins/romanize/plugin.wasm",
       "size": 196740,
       "sha256": "385c77f7c0d79e036f51283dd800419f0230432cda387c3461f9994cc8679a4c"
     },
@@ -40,7 +40,7 @@
       "capabilities": ["provider:romanize"],
       "domains": [],
       "homepage": "https://github.com/kreatzzz/woofer/tree/main/plugins/romanize-offline",
-      "wasm": "https://usewoofer.com/plugins/romanize-offline/plugin.wasm",
+      "wasm": "https://www.usewoofer.com/plugins/romanize-offline/plugin.wasm",
       "size": 762673,
       "sha256": "0c238fab52f01ea8e54d5e3966593e4c722df1e29086a672c214d38fc45bfa8b",
       "license": "MIT AND ISC"
@@ -55,7 +55,7 @@
       "capabilities": ["provider:lyrics"],
       "domains": ["api.lyrics.ovh"],
       "homepage": "https://github.com/kreatzzz/woofer/tree/main/plugins/lyrics-ovh",
-      "wasm": "https://usewoofer.com/plugins/lyrics-ovh/plugin.wasm",
+      "wasm": "https://www.usewoofer.com/plugins/lyrics-ovh/plugin.wasm",
       "size": 195094,
       "sha256": "c4d05a126d05f21c334cb6d4492ccaad19a89b62af2a3378be17e736f8b14c48"
     }

@@ -1,19 +1,20 @@
 # Woofer Plugins
 
 The catalog and the site for [Woofer](https://github.com/kreatzzz/woofer)
-plugins, live at [usewoofer.com](https://usewoofer.com). Hand-written
-static: three HTML pages, one stylesheet, one script — no build step, no
-framework.
+plugins. The [public catalog](https://www.usewoofer.com/catalog) and the
+standalone pages use the same registry. The standalone version is plain
+HTML, CSS and JavaScript.
 
 ## Shape
 
-    index.html      the landing page: download first, the feature grid, and the plugin teaser
-    plugins.html    the catalog, rendered from registry.json
+    index.html      the landing page: the poster, a tour of the app, two plugins, downloads
+    catalog.html    the catalog, rendered from registry.json
     guide.html      getting started, lyrics, plugins — one page
     registry.json   the catalog the site renders and the app's deep links trust
     plugins/<id>/   one folder per plugin: plugin.wasm + the manifest.json it was built from
-    main.js         renders the cards from registry.json
-    style.css       the brand: dark, green, pill buttons, quiet grays
+    main.js         renders the cards from registry.json and draws the wave prints
+    style.css       the app's design language: record colours, wave prints, Figtree
+    assets/         the icon, self-hosted fonts with their licences, and app pictures
 
 ## registry.json
 
@@ -29,7 +30,7 @@ and `size` are never edited by hand after the fact.
 | `name` | the display name on the card |
 | `publisher` | who maintains it |
 | `version` | the plugin's own version |
-| `category` | the chip on the card ("Providers" for the data providers so far) |
+| `category` | the registry group for the plugin |
 | `description` | the card copy — what it does, honestly |
 | `capabilities` | the host capabilities it answers (for example `provider:translate`) |
 | `domains` | every host the plugin may ask Woofer to fetch from, enforced by the host |
@@ -49,17 +50,19 @@ digest, the api version, and the declared domains; a human reads your
 source link and your manifest before anything is listed. The whole flow,
 checks, and what a reviewer looks for: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Deploying the site
+## Building the website
 
-The site is static. On Vercel: import this repository, framework
-"Other", deploy — the three HTML pages and `registry.json` are the whole
-story. With the CLI instead: `vercel --prod` from this folder.
+For the standalone catalog, serve the repository root as static files with
+clean URLs. Open `catalog.html` to browse the registry.
 
-The catalog lives at [usewoofer.com](https://usewoofer.com): in the
-Vercel project, Settings → Domains → add `usewoofer.com`, then point the
-domain's DNS at Vercel — an `A` record for the apex (`76.76.21.21`) and
-a `CNAME` for `www` (`cname.vercel-dns.com`). Vercel provisions the
-certificate once the records resolve.
+For the combined website, check out this repository beside `woofer`, then
+run `npm ci` and `npm run build:site` inside `woofer/docs`. Set
+`WOOFER_CATALOG_DIR` to this checkout’s absolute path to use another
+location. The Linux build uses Bash, jq and GNU coreutils to verify the
+registry and all modules before copying them to the output. The catalog
+lives at `/catalog`, the author guide at `/plugins`, and the app reads
+`/registry.json`. The catalog page and stylesheet need `assets/` served
+beside them. The output directory is `woofer/docs/.vitepress/dist`.
 
 ## Authoring a plugin
 

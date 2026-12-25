@@ -31,7 +31,7 @@ while IFS= read -r encoded; do
     (.publisher | type == "string" and length > 0) and
     (.version | type == "string" and length > 0) and
     (.capabilities | length > 0) and
-    all(.capabilities[]; startswith("provider:")) and
+    all(.capabilities[]; . == "provider:lyrics" or . == "provider:translate" or . == "provider:romanize") and
     (.domains | type == "array")
   ' "$manifest" >/dev/null
 
