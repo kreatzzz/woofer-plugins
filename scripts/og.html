@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- the link previews, 1200 by 630. scripts/og.sh prints them to assets/og. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Woofer link previews</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  body.og-home { background: var(--green); color: var(--forest); }
+  body.og-guide { background: #3a2c20; color: oklch(0.9 0.045 65); }
+  .field { position: absolute; inset: 0; width: 1200px; height: 630px; }
+  .copy { position: absolute; left: 64px; top: 54px; }
+  .copy .brand { font-size: 34px; gap: 12px; }
+  .copy .brand svg { width: 34px; height: 34px; }
+  h1 { margin-top: 44px; font-size: 104px; line-height: 0.94; }
+  .og-home h1 { width: 520px; }
+  .shot { position: absolute; left: 610px; top: 92px; width: 1000px; border-radius: 22px; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+  .art { position: absolute; left: 500px; top: 0; width: 980px; max-width: none; mask: linear-gradient(90deg, transparent, #000 3%); }
+  .tiles { position: absolute; left: 600px; top: 64px; width: 680px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tiles div { position: relative; overflow: hidden; height: 242px; border-radius: 26px; background: oklch(0.36 0.075 var(--hue)); color: oklch(0.93 0.05 var(--hue)); }
+  .tiles div:nth-child(n + 3) { left: -70px; }
+  .tiles div svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tiles b { position: absolute; left: 26px; bottom: 20px; font-size: 32px; font-weight: 700; letter-spacing: -0.025em; }
+</style>
+</head>
+<body>
+<svg class="field" aria-hidden="true"></svg>
+<div class="copy">
+  <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 41 11 23M17.5 50 24 14M27.5 58 36.5 6M40 47 45.5 17M53 42 56 22"/></svg>Woofer</span>
+  <h1></h1>
+</div>
+<script src="../main.js"></script>
+<script>
+  const kind = new URLSearchParams(location.search).get("card") || "home";
+  document.body.className = "og-" + kind;
+  const heading = document.querySelector("h1");
+  const picture = (name, className) => {
+    const image = new Image();
+    image.src = `../assets/shots/${name}-2464.webp`;
+    image.className = className;
+    document.body.append(image);
+  };
+  if (kind === "home") {
+    heading.textContent = "Spotify on your desktop.";
+    document.querySelector(".field").innerHTML = poster(1200, 478, 250, 630);
+    picture("home", "shot");
+  } else if (kind === "guide") {
+    heading.innerHTML = "Get to<br>know it.";
+    picture("player", "art");
+  } else {
+    heading.innerHTML = "Add<br>another<br>source.";
+    const tiles = element("div", "tiles");
+    for (const [id, name] of [["translate", "Translate"], ["romanize", "Romanize"], ["lyrics-ovh", "Lyrics.ovh"], ["romanize-offline", "Offline Romanizer"]]) {
+      const tile = element("div", "");
+      tile.style.setProperty("--hue", hues[hash(id) % hues.length]);
+      tile.append(print(id), element("b", "", name));
+      tiles.append(tile);
+    }
+    document.body.append(tiles);
+  }
+</script>
+</body>
+</html>

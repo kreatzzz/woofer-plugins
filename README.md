@@ -41,6 +41,9 @@ and `size` are never edited by hand after the fact.
 Run `bash scripts/validate-catalog.sh` before a pull request. CI runs the same
 checks against every entry, manifest, module size, and digest.
 
+The link previews in `assets/og` are printed from `scripts/og.html`. After
+changing it, run `scripts/og.sh <path to Chrome>`.
+
 ## Publishing a plugin
 
 Fork, add `plugins/<your-id>/` (wasm, manifest, README) and a
