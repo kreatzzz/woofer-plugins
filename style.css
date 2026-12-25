@@ -90,6 +90,14 @@ kbd {
 .poster-copy { position: relative; max-width: 1240px; margin: 0 auto; }
 .poster-copy h1 { max-width: 7.2em; }
 .poster-copy p { max-width: 29em; margin: 26px 0 28px; font-size: clamp(1.06rem, 1.5vw, 1.25rem); line-height: 1.45; }
+/* the platforms are named by their logos; the words stay for readers
+   and search. apple and windows are from simple icons (cc0). */
+.systems { white-space: nowrap; }
+.os { position: relative; }
+.os svg { overflow: visible; height: 0.94em; width: auto; margin: 0 0.04em; vertical-align: -0.07em; fill: currentColor; }
+.os .square { height: 0.76em; vertical-align: -0.01em; }
+.os .tux { height: 0.98em; margin-right: 0.09em; }
+.os span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .poster small { display: block; margin-top: 18px; font-size: 15px; }
 .poster .button { background: var(--forest); color: #d9ffe8; }
 .poster .button.quiet { background: rgb(7 29 20 / 0.12); color: var(--forest); }
