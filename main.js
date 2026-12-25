@@ -140,15 +140,15 @@ for (const svg of document.querySelectorAll("[data-print]")) {
 
 // the sign-in poster: ninety-six sine lines that thicken from green ink into
 // the dark of the section they touch.
-function poster(width, top, reach, end) {
+function poster(width, top, reach, end, rows = 96) {
   const mix = (from, to, t) => from + (to - from) * t;
   let paths = "", line;
-  for (let row = 0; row < 96; row++) {
-    const t = row / 95, thick = t ** 3;
+  for (let row = 0; row < rows; row++) {
+    const t = row / (rows - 1), thick = t ** 3;
     const ink = `rgb(${mix(7, 21, thick)} ${mix(29, 18, thick)} ${mix(20, 16, thick)})`;
     line = curve(width, x => top + reach * (0.95 * t
       + Math.sin(x * 6.4 + t * 3.5) * 0.17 + Math.cos(x * 3.8 - t * 4) * 0.09));
-    paths += `<path d="${line}" stroke="${ink}" stroke-width="${mix(Math.max(reach * 0.0032, 1.2), reach / 44, thick)}"/>`;
+    paths += `<path d="${line}" stroke="${ink}" stroke-width="${mix(Math.max(reach * 0.3 / rows, 1.2), reach * 2.2 / rows, thick)}"/>`;
   }
   return `<g fill="none">${paths}</g><path d="${line}V${end}H0" fill="#151210"/>`;
 }

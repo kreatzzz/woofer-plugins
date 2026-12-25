@@ -114,11 +114,11 @@ figcaption { margin-top: 16px; color: var(--soft); font-size: 15px; }
 }
 .room > * { max-width: 1240px; margin-inline: auto; }
 .room p { color: var(--soft); }
-.blue { --bg: #143343; --from: var(--night); --soft: oklch(0.85 0.04 235); --tint: oklch(0.86 0.075 235); }
-.brown { --bg: #3a2c20; --from: #143343; --soft: oklch(0.85 0.035 65); --tint: oklch(0.88 0.045 65); --raised: oklch(0.375 0.03 62); }
-.night { --from: #3a2c20; }
+.red { --bg: #551515; --from: var(--night); --soft: oklch(0.86 0.04 20); --tint: oklch(0.86 0.085 20); }
+.brown { --bg: #462700; --from: #551515; --soft: oklch(0.85 0.035 65); --tint: oklch(0.88 0.045 65); --raised: oklch(0.375 0.03 62); }
+.night { --from: #462700; }
 .plugins-room { --from: var(--night); padding-top: clamp(80px, 9vw, 130px); padding-bottom: 20px; }
-.blue h2, .brown h2 { color: var(--tint); }
+.red h2, .brown h2 { color: var(--tint); }
 .intro { margin-bottom: clamp(40px, 6vw, 76px); }
 .intro h2 { max-width: 11em; }
 .intro p, .verse p, .beside p { max-width: 35em; margin-top: 22px; font-size: clamp(1.06rem, 1.4vw, 1.2rem); }

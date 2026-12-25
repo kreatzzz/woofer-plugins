@@ -8,7 +8,7 @@
 <style>
   body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
   body.og-home { background: var(--green); color: var(--forest); }
-  body.og-guide { background: #3a2c20; color: oklch(0.9 0.045 65); }
+  body.og-guide { background: #462700; color: oklch(0.9 0.06 80); }
   .field { position: absolute; inset: 0; width: 1200px; height: 630px; }
   .copy { position: absolute; left: 64px; top: 54px; }
   .copy .brand { font-size: 34px; gap: 12px; }
@@ -43,7 +43,7 @@
   };
   if (kind === "home") {
     heading.textContent = "Spotify on your desktop.";
-    document.querySelector(".field").innerHTML = poster(1200, 478, 250, 630);
+    document.querySelector(".field").innerHTML = poster(1200, 462, 330, 630, 24);
     picture("home", "shot");
   } else if (kind === "guide") {
     heading.innerHTML = "Get to<br>know it.";
