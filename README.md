@@ -1,9 +1,8 @@
 # Woofer Plugins
 
 The catalog and the site for [Woofer](https://github.com/kreatzzz/woofer)
-plugins. The [public catalog](https://www.usewoofer.com/catalog) and the
-standalone pages use the same registry. The standalone version is plain
-HTML, CSS and JavaScript.
+plugins. The [public catalog](https://www.usewoofer.com/catalog) is rendered
+from the same registry the app reads. It is plain HTML, CSS and JavaScript.
 
 ## Shape
 
@@ -50,19 +49,14 @@ digest, the api version, and the declared domains; a human reads your
 source link and your manifest before anything is listed. The whole flow,
 checks, and what a reviewer looks for: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Building the website
+## The website
 
-For the standalone catalog, serve the repository root as static files with
-clean URLs. Open `catalog.html` to browse the registry.
-
-For the combined website, check out this repository beside `woofer`, then
-run `npm ci` and `npm run build:site` inside `woofer/docs`. Set
-`WOOFER_CATALOG_DIR` to this checkout’s absolute path to use another
-location. The Linux build uses Bash, jq and GNU coreutils to verify the
-registry and all modules before copying them to the output. The catalog
-lives at `/catalog`, the author guide at `/plugins`, and the app reads
-`/registry.json`. The catalog page and stylesheet need `assets/` served
-beside them. The output directory is `woofer/docs/.vitepress/dist`.
+This repository is [usewoofer.com](https://www.usewoofer.com): static files,
+served by Vercel with clean URLs. A push to `main` goes live, so check a
+branch's preview first. The app reads `/registry.json`. Its module addresses
+use `www`, because the released app refuses the redirect from the bare domain.
+`vercel.json` sends the older documentation addresses to the
+[docs site](https://kreatzzz.github.io/woofer/).
 
 ## Authoring a plugin
 

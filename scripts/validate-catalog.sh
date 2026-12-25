@@ -44,7 +44,7 @@ while IFS= read -r encoded; do
     fi
   done
 
-  expected_url="https://usewoofer.com/plugins/$id/plugin.wasm"
+  expected_url="https://www.usewoofer.com/plugins/$id/plugin.wasm"
   test "$(jq -r '.wasm' <<<"$entry")" = "$expected_url"
   test "$(jq -r '.size' <<<"$entry")" = "$(stat -c '%s' "$module")"
   test "$(jq -r '.sha256' <<<"$entry")" = "$(sha256sum "$module" | cut -d' ' -f1)"
